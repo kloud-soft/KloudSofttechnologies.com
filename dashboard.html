@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="section">
+<h2>Admin Dashboard</h2>
+<p>Add products (they will appear on the website instantly)</p>
+
+<input id="name" placeholder="Product Name"><br>
+<input id="price" type="number" placeholder="Price (UGX)"><br>
+<input id="image" placeholder="Image path (e.g. assets/img/p1.jpg)"><br>
+<button class="btn" onclick="addProduct()">Add Product</button>
+
+<h3>Products</h3>
+<div id="products"></div>
+
+<script>
+let products = JSON.parse(localStorage.getItem('products')||'[]');
+
+function addProduct(){
+  const p = {
+    name: document.getElementById('name').value,
+    price: Number(document.getElementById('price').value||0),
+    image: document.getElementById('image').value || 'assets/img/placeholder.png',
+    created: Date.now()
+  };
+  products.push(p);
+  localStorage.setItem('products', JSON.stringify(products));
+  render();
+}
+
+function render(){
+  const el = document.getElementById('products');
+  el.innerHTML = '';
+  products.forEach((p,i)=>{
+    const row = document.createElement('div');
+    row.className='card';
+    row.innerHTML = `<p>${p.name} — UGX ${p.price}</p>
+    <button class="btn-outline" onclick="del(${i})">Delete</button>`;
+    el.appendChild(row);
+  });
+}
+function del(i){
+  products.splice(i,1);
+  localStorage.setItem('products', JSON.stringify(products));
+  render();
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>KloudSoft Admin</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="section">
+<h2>Admin Login</h2>
+<input id="email" placeholder="Email"><br><br>
+<input id="password" type="password" placeholder="Password"><br><br>
+<button class="btn" onclick="login()">Login</button>
+
+<script>
+function login(){
+  if(email.value==='admin@kloudsoft.com' && password.value==='1234'){
+    localStorage.setItem('admin','true');
+    location.href='dashboard.html';
+  } else alert('Wrong credentials');
+}
+</script>
+</body>
+</html>
